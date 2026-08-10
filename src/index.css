@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+/* ============================================================
+   BRICOLAGE GROTESQUE - Local Font Face Declarations
+   ============================================================ */
+
+@font-face {
+  font-family: 'BricolageGrotesque';
+  src: url('./assets/font/BricolageGrotesque-ExtraLight.ttf') format('truetype');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'BricolageGrotesque';
+  src: url('./assets/font/BricolageGrotesque-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'BricolageGrotesque';
+  src: url('./assets/font/BricolageGrotesque-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'BricolageGrotesque';
+  src: url('./assets/font/BricolageGrotesque-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'BricolageGrotesque';
+  src: url('./assets/font/BricolageGrotesque-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'BricolageGrotesque';
+  src: url('./assets/font/BricolageGrotesque-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'BricolageGrotesque';
+  src: url('./assets/font/BricolageGrotesque-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ExtraBold alias for font-black (900) usage */
+@font-face {
+  font-family: 'BricolageGrotesque';
+  src: url('./assets/font/BricolageGrotesque-ExtraBold.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-brand-primary: #ef383a;
+  --color-brand-primary-hover: #d92729;
+  --color-brand-secondary: #18181b;
+  --color-brand-accent: #ff4d4f;
+  --font-sans: 'BricolageGrotesque', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased selection:bg-brand-primary/10 selection:text-brand-primary;
+    font-family: 'BricolageGrotesque', system-ui, sans-serif;
+  }
+}
+
+/* Custom modern transition easing classes */
+.ease-out-expo {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.page-transition-container {
+  will-change: transform, opacity, filter;
+  backface-visibility: hidden;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-fade-in {
+  animation: pageFadeIn 0.35s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Lenis smooth scrolling custom rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
